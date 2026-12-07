@@ -1,0 +1,17 @@
+name: Build PS3 PKG
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build SELF and PKG
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" -w /src flipacholas/ps3devextra sh -c "make && make pkg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pitstop_garage_3d
+          path: pitstop_garage_3d.pkg
