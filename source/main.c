@@ -264,14 +264,11 @@ int main(int argc, const char *argv[]) {
         tiny3d_Clear(0xff202835, TINY3D_CLEAR_ALL);
         tiny3d_Project3D();
 
-        MATRIX proj = MatrixPerspective(60.0f, 16.0f / 9.0f, 0.1f, 100.0f);
-        MATRIX view = MatrixLookAt(
-            g_player_pos.x, g_player_pos.y, g_player_pos.z,
-            g_player_pos.x - sinf(g_yaw) * cosf(g_pitch),
-            g_player_pos.y + sinf(g_pitch),
-            g_player_pos.z - cosf(g_yaw) * cosf(g_pitch),
-            0.0f, 1.0f, 0.0f
-        );
+        MATRIX proj = MatrixProjPerspective(60.0f, 16.0f / 9.0f, 0.1f, 100.0f);
+        MATRIX trans = MatrixTranslation(-g_player_pos.x, -g_player_pos.y, -g_player_pos.z);
+        MATRIX rotY = MatrixRotationY(-g_yaw);
+        MATRIX rotX = MatrixRotationX(-g_pitch);
+        MATRIX view = MatrixMultiply(MatrixMultiply(trans, rotY), rotX);
         tiny3d_SetProjectionMatrix(&proj);
         tiny3d_SetMatrixModelView(&view);
 
