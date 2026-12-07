@@ -39,7 +39,6 @@ $(TARGET).self: $(TARGET).elf
 
 pkg: $(TARGET).self
 	@mkdir -p pkg/USRDIR/assets_ps3
-    if [ -d "$(DATA)" ]; then cp -r $(DATA)/* pkg/USRDIR/assets_ps3/; fi
 	cp $(TARGET).self pkg/USRDIR/EBOOT.BIN
 	cp $(ICON0) pkg/ICON0.PNG
 	$(SFO) --title "$(TITLE)" --appid "$(APPID)" pkg/PARAM.SFO
