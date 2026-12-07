@@ -19,7 +19,7 @@ ICON0       := ICON0.PNG
 
 CFLAGS      := -g -O2 -Wall -I$(PORTLIBS)/include -I$(PSL1GHT)/ppu/include
 LDFLAGS     := -L$(PORTLIBS)/lib -L$(PSL1GHT)/ppu/lib
-LIBS        := -ltiny3d -lio -lsysutil -lsysmodule -lrsx -lgcm_sys -lreality -lm
+LIBS        := -ltiny3d -lio -lsysutil -lsysmodule -lrsx -lgcm_sys -lm
 
 CFILES      := $(wildcard $(SOURCES)/*.c)
 OFILES      := $(patsubst $(SOURCES)/%.c,$(BUILD)/%.o,$(CFILES))
